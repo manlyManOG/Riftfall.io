@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>RIFTFALL.IO</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ===== AUTH SCREEN ===== -->
+<section id="screen-auth" class="screen active">
+  <div class="auth-card">
+    <h1 class="logo">RIFTFALL<span>.IO</span></h1>
+    <p class="tagline">Drop in. Loot up. Outlast the Blight.</p>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Log In</button>
+      <button class="tab-btn" data-tab="register">Sign Up</button>
+    </div>
+    <form id="form-login" class="auth-form active">
+      <input type="text" id="login-username" placeholder="Username" autocomplete="username" required />
+      <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required />
+      <button type="submit" class="btn primary">Log In</button>
+    </form>
+    <form id="form-register" class="auth-form">
+      <input type="text" id="register-username" placeholder="Username (3-16 chars)" autocomplete="username" required />
+      <input type="password" id="register-password" placeholder="Password (6+ chars)" autocomplete="new-password" required />
+      <button type="submit" class="btn primary">Create Account</button>
+    </form>
+    <p id="auth-error" class="error-text"></p>
+  </div>
+</section>
+
+<!-- ===== MAIN MENU ===== -->
+<section id="screen-menu" class="screen">
+  <header class="topbar">
+    <h1 class="logo small">RIFTFALL<span>.IO</span></h1>
+    <div class="topbar-stats">
+      <div class="stat-pill coins">🪙 <span id="stat-coins">0</span></div>
+      <div class="stat-pill level">LVL <span id="stat-level">1</span></div>
+      <div class="stat-pill username" id="stat-username">Player</div>
+      <button class="btn ghost small" id="btn-logout">Log Out</button>
+    </div>
+  </header>
+
+  <nav class="menu-tabs">
+    <button class="menu-tab-btn active" data-menu="home">Home</button>
+    <button class="menu-tab-btn" data-menu="inventory">Inventory</button>
+    <button class="menu-tab-btn" data-menu="shop">Shop</button>
+    <button class="menu-tab-btn" data-menu="pass">Conquest Pass</button>
+  </nav>
+
+  <div id="menu-home" class="menu-panel active">
+    <div class="hero-card">
+      <div class="hero-avatar" id="home-avatar"></div>
+      <div class="hero-info">
+        <h2 id="home-username">Player</h2>
+        <div class="hero-bar-wrap">
+          <div class="hero-bar"><div class="hero-bar-fill" id="home-xp-fill"></div></div>
+          <span id="home-xp-label">0 / 320 XP</span>
+        </div>
+        <div class="hero-record">
+          <span>🏆 <span id="home-wins">0</span> Wins</span>
+          <span>💀 <span id="home-elims">0</span> Eliminations</span>
+          <span>🎮 <span id="home-matches">0</span> Matches</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn play-btn" id="btn-play">DROP IN</button>
+    <p class="lobby-status" id="lobby-status"></p>
+  </div>
+
+  <div id="menu-inventory" class="menu-panel">
+    <h2 class="panel-title">Inventory &amp; Outfits</h2>
+    <div class="skin-grid" id="inventory-grid"></div>
+  </div>
+
+  <div id="menu-shop" class="menu-panel">
+    <h2 class="panel-title">Weekly Rotation <span id="shop-refresh" class="muted"></span></h2>
+    <div class="skin-grid" id="shop-grid"></div>
+  </div>
+
+  <div id="menu-pass" class="menu-panel">
+    <h2 class="panel-title">Conquest Pass <span class="muted" id="pass-season"></span></h2>
+    <div class="pass-progress">
+      <div class="pass-bar-wrap">
+        <div class="pass-bar"><div class="pass-bar-fill" id="pass-bar-fill"></div></div>
+        <span id="pass-tier-label">Tier 0 / 40</span>
+      </div>
+      <button class="btn primary small" id="btn-unlock-premium">Unlock Premium Track</button>
+    </div>
+    <div class="pass-track" id="pass-track"></div>
+  </div>
+</section>
+
+<!-- ===== GAME SCREEN ===== -->
+<section id="screen-game" class="screen">
+  <canvas id="game-canvas"></canvas>
+
+  <div class="hud-top">
+    <div class="zone-timer" id="zone-timer"></div>
+    <div class="alive-counter">🧍 <span id="alive-count">0</span> alive</div>
+  </div>
+
+  <div class="killfeed" id="killfeed"></div>
+
+  <div class="hud-bottom">
+    <div class="vitals">
+      <div class="bar health"><div class="bar-fill" id="health-fill"></div><span id="health-label">100</span></div>
+      <div class="bar armor"><div class="bar-fill" id="armor-fill"></div><span id="armor-label">0</span></div>
+    </div>
+    <div class="loadout">
+      <div class="weapon-slot" id="weapon-slot">No Weapon</div>
+      <div class="ammo" id="ammo-label"></div>
+      <div class="consumables" id="consumables-row"></div>
+    </div>
+  </div>
+
+  <div class="minimap-wrap"><canvas id="minimap-canvas"></canvas></div>
+
+  <div id="death-overlay" class="overlay hidden">
+    <h2 id="death-title">Eliminated</h2>
+    <p id="death-sub"></p>
+  </div>
+</section>
+
+<!-- ===== POST MATCH ===== -->
+<section id="screen-results" class="screen">
+  <div class="results-card">
+    <h2 id="results-title">Match Results</h2>
+    <p id="results-placement"></p>
+    <div class="results-rewards">
+      <div>+<span id="results-xp">0</span> Account XP</div>
+      <div>+<span id="results-coins">0</span> 🪙 Coins</div>
+    </div>
+    <ol id="results-list" class="results-list"></ol>
+    <button class="btn primary play-btn" id="btn-back-menu">Back to Menu</button>
+  </div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/skins-data.js"></script>
+<script src="/js/particles.js"></script>
+<script src="/js/net.js"></script>
+<script src="/js/game.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
